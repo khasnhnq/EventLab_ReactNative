@@ -1,6 +1,4 @@
-import { StyleSheet, Dimensions } from "react-native";
-
-const { width } = Dimensions.get("window");
+import { StyleSheet } from "react-native";
 
 export const styles = StyleSheet.create({
   safeArea: {
@@ -10,159 +8,73 @@ export const styles = StyleSheet.create({
 
   mapCanvas: {
     flex: 1,
-    backgroundColor: "#F0F0EB",
+    position: "relative",
     overflow: "hidden",
+    backgroundColor: "#EDEDE8",
   },
 
-  mapBlocks: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: "#F1F1ED",
-  },
-
-  roadHorizontal: {
+  // MAPVIEW CHIẾM TOÀN BỘ KHUNG
+  // Dùng width và height rõ ràng cho native MapView
+  realMap: {
+    width: "100%",
+    height: "100%",
     position: "absolute",
-    width: "120%",
-    height: 28,
-    backgroundColor: "#FFFFFF",
-    borderTopWidth: 1,
-    borderBottomWidth: 1,
-    borderColor: "#EAEAE5",
-    left: -20,
+    top: 0,
+    left: 0,
+    zIndex: 0,
+    elevation: 0,
   },
 
-  roadH1: {
-    top: "19%",
-    transform: [{ rotate: "-3deg" }],
-  },
-
-  roadH2: {
-    top: "35%",
-    transform: [{ rotate: "4deg" }],
-  },
-
-  roadH3: {
-    top: "51%",
-    transform: [{ rotate: "-7deg" }],
-  },
-
-  roadH4: {
-    top: "67%",
-    transform: [{ rotate: "3deg" }],
-  },
-
-  roadH5: {
-    top: "82%",
-    transform: [{ rotate: "-5deg" }],
-  },
-
-  roadVertical: {
-    position: "absolute",
-    height: "125%",
-    width: 25,
-    backgroundColor: "#FFFFFF",
-    borderLeftWidth: 1,
-    borderRightWidth: 1,
-    borderColor: "#EAEAE5",
-    top: -35,
-  },
-
-  roadV1: {
-    left: "12%",
-    transform: [{ rotate: "5deg" }],
-  },
-
-  roadV2: {
-    left: "32%",
-    transform: [{ rotate: "-6deg" }],
-  },
-
-  roadV3: {
-    left: "53%",
-    transform: [{ rotate: "8deg" }],
-  },
-
-  roadV4: {
-    left: "74%",
-    transform: [{ rotate: "-4deg" }],
-  },
-
-  roadV5: {
-    left: "92%",
-    transform: [{ rotate: "6deg" }],
-  },
-
-  streetLabel: {
-    position: "absolute",
-    color: "#A3A49D",
-    fontSize: 10,
-    letterSpacing: 2,
-  },
-
-  streetOne: {
-    top: "39%",
-    left: "60%",
-  },
-
-  streetTwo: {
-    top: "42%",
-    left: "61%",
-  },
-
-  streetThree: {
-    top: "66%",
-    left: "18%",
-    transform: [{ rotate: "-20deg" }],
-  },
-
-  streetFour: {
-    top: "77%",
-    left: "56%",
-  },
-
+  // THANH TÌM KIẾM
   topControls: {
     position: "absolute",
     top: 12,
     left: 14,
     right: 14,
+    zIndex: 20,
+    elevation: 20,
   },
 
   searchBar: {
-    height: 46,
-    borderRadius: 12,
+    height: 48,
+    borderRadius: 13,
     backgroundColor: "#FFFFFF",
     flexDirection: "row",
     alignItems: "center",
-    paddingHorizontal: 6,
-    elevation: 3,
+    paddingHorizontal: 7,
+    elevation: 5,
     shadowColor: "#26204F",
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.08,
+    shadowOffset: {
+      width: 0,
+      height: 3,
+    },
+    shadowOpacity: 0.1,
     shadowRadius: 8,
   },
 
   backButton: {
-    width: 30,
-    height: 36,
+    width: 34,
+    height: 38,
     alignItems: "center",
     justifyContent: "center",
   },
 
   backArrow: {
-    fontSize: 25,
+    fontSize: 27,
     color: "#242337",
   },
 
   searchInput: {
     flex: 1,
-    height: 42,
-    fontSize: 11,
+    height: 44,
+    fontSize: 12,
     color: "#333147",
-    paddingHorizontal: 5,
+    paddingHorizontal: 6,
   },
 
   locationButton: {
-    width: 32,
-    height: 32,
+    width: 34,
+    height: 34,
     borderRadius: 10,
     backgroundColor: "#F2F1FF",
     alignItems: "center",
@@ -171,25 +83,27 @@ export const styles = StyleSheet.create({
 
   locationIcon: {
     color: "#625FF5",
-    fontSize: 21,
+    fontSize: 22,
   },
 
+  // DANH MỤC
   categoryRow: {
-    gap: 7,
+    gap: 8,
     paddingTop: 12,
-    paddingBottom: 5,
+    paddingBottom: 6,
+    paddingRight: 5,
   },
 
   categoryChip: {
-    height: 34,
-    paddingHorizontal: 10,
-    borderRadius: 18,
+    height: 36,
+    paddingHorizontal: 12,
+    borderRadius: 20,
     backgroundColor: "#FFFFFF",
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    gap: 5,
-    elevation: 2,
+    gap: 6,
+    elevation: 3,
   },
 
   categoryIcon: {
@@ -197,41 +111,69 @@ export const styles = StyleSheet.create({
   },
 
   categoryText: {
-    fontSize: 10,
+    fontSize: 11,
     color: "#555366",
+    fontWeight: "500",
   },
 
-  mapMarker: {
+  // NÚT ZOOM
+  zoomControls: {
     position: "absolute",
-    width: 31,
-    height: 31,
-    borderRadius: 9,
+    right: 16,
+    top: "36%",
+    width: 44,
+    borderRadius: 13,
+    backgroundColor: "#FFFFFF",
+    alignItems: "center",
+    elevation: 10,
+    zIndex: 10,
+    shadowColor: "#26204F",
+    shadowOffset: {
+      width: 0,
+      height: 3,
+    },
+    shadowOpacity: 0.12,
+    shadowRadius: 6,
+    overflow: "hidden",
+  },
+
+  zoomButton: {
+    width: 44,
+    height: 44,
     alignItems: "center",
     justifyContent: "center",
-    elevation: 4,
-    shadowColor: "#26204F",
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.15,
-    shadowRadius: 5,
   },
 
-  markerText: {
-    color: "#FFFFFF",
-    fontSize: 16,
-    fontWeight: "700",
+  zoomButtonText: {
+    fontSize: 27,
+    color: "#625FF5",
+    fontWeight: "500",
   },
 
+  resetZoomText: {
+    fontSize: 23,
+    color: "#625FF5",
+  },
+
+  zoomDivider: {
+    width: 28,
+    height: 1,
+    backgroundColor: "#EAE9F1",
+  },
+
+  // BỘ LỌC
   floatingFilter: {
     position: "absolute",
     right: 17,
     bottom: 145,
-    width: 42,
-    height: 42,
-    borderRadius: 22,
+    width: 44,
+    height: 44,
+    borderRadius: 23,
     backgroundColor: "#625FF5",
     alignItems: "center",
     justifyContent: "center",
-    elevation: 5,
+    elevation: 10,
+    zIndex: 10,
   },
 
   floatingFilterText: {
@@ -239,28 +181,33 @@ export const styles = StyleSheet.create({
     fontSize: 23,
   },
 
+  // THẺ SỰ KIỆN
   eventPreview: {
     position: "absolute",
     left: 12,
     right: 12,
     bottom: 15,
-    minHeight: 96,
-    borderRadius: 14,
+    minHeight: 100,
+    borderRadius: 15,
     backgroundColor: "#FFFFFF",
-    padding: 8,
+    padding: 9,
     flexDirection: "row",
     alignItems: "center",
-    elevation: 6,
+    elevation: 12,
+    zIndex: 10,
     shadowColor: "#26204F",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.1,
-    shadowRadius: 12,
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+    shadowOpacity: 0.12,
+    shadowRadius: 10,
   },
 
   previewArtwork: {
-    width: 65,
-    height: 75,
-    borderRadius: 10,
+    width: 67,
+    height: 78,
+    borderRadius: 11,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -271,7 +218,7 @@ export const styles = StyleSheet.create({
 
   previewInfo: {
     flex: 1,
-    marginLeft: 9,
+    marginLeft: 10,
     marginRight: 5,
   },
 
@@ -284,13 +231,13 @@ export const styles = StyleSheet.create({
   previewTitle: {
     color: "#262439",
     fontSize: 12,
-    fontWeight: "600",
-    lineHeight: 16,
+    fontWeight: "700",
+    lineHeight: 17,
   },
 
   previewLocation: {
     color: "#9694A9",
-    fontSize: 9,
+    fontSize: 10,
     marginTop: 5,
   },
 
@@ -301,21 +248,129 @@ export const styles = StyleSheet.create({
     marginTop: 4,
   },
 
+  // NÚT TÌM KIẾM
   openSearchButton: {
     position: "absolute",
     right: 17,
-    top: "45%",
-    width: 42,
-    height: 42,
-    borderRadius: 22,
+    top: "48%",
+    width: 44,
+    height: 44,
+    borderRadius: 23,
     backgroundColor: "#FFFFFF",
     alignItems: "center",
     justifyContent: "center",
-    elevation: 3,
+    elevation: 10,
+    zIndex: 10,
   },
 
   openSearchText: {
     color: "#625FF5",
     fontSize: 29,
+  },
+
+  // NÚT CHỈ ĐƯỜNG
+  routeButton: {
+    position: "absolute",
+    left: 16,
+    bottom: 125,
+    backgroundColor: "#625FF5",
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    borderRadius: 12,
+    elevation: 10,
+    zIndex: 15,
+  },
+
+  routeButtonText: {
+    color: "#FFFFFF",
+    fontSize: 12,
+    fontWeight: "700",
+  },
+
+  // BẢNG CHỈ ĐƯỜNG
+  routePanel: {
+    position: "absolute",
+    left: 12,
+    right: 12,
+    bottom: 14,
+    backgroundColor: "#FFFFFF",
+    padding: 16,
+    borderRadius: 16,
+    elevation: 20,
+    zIndex: 30,
+    shadowColor: "#26204F",
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+    shadowOpacity: 0.15,
+    shadowRadius: 10,
+  },
+
+  routeTitle: {
+    fontSize: 15,
+    fontWeight: "700",
+    color: "#262439",
+    marginBottom: 8,
+  },
+
+  routeLoading: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+    marginVertical: 9,
+  },
+
+  routeDistance: {
+    fontSize: 20,
+    fontWeight: "700",
+    color: "#625FF5",
+    marginVertical: 8,
+  },
+
+  routeHint: {
+    fontSize: 12,
+    color: "#77758A",
+    marginVertical: 8,
+  },
+
+  routeDescription: {
+    fontSize: 10,
+    color: "#92909F",
+    marginBottom: 12,
+  },
+
+  routeActions: {
+    flexDirection: "row",
+    gap: 8,
+  },
+
+  startNavigationButton: {
+    flex: 1,
+    backgroundColor: "#625FF5",
+    padding: 13,
+    borderRadius: 10,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  startNavigationText: {
+    color: "#FFFFFF",
+    fontSize: 12,
+    fontWeight: "700",
+  },
+
+  cancelRouteButton: {
+    backgroundColor: "#EEEEF2",
+    paddingHorizontal: 18,
+    borderRadius: 10,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  cancelRouteText: {
+    color: "#555366",
+    fontSize: 12,
+    fontWeight: "600",
   },
 });
