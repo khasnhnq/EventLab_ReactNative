@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "EventHub",
+    "slug": "eventhub-onboarding",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#F5F6FC"
+      }
+    }
+  }
+}
